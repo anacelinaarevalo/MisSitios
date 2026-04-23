@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análisis 22 Centros Escolares — Proyecto de Modernización Educativa</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d1f3c;
+    --ink2: #1a3a5c;
+    --paper: #f0f4f9;
+    --cream: #e2eaf4;
+    --blue1: #0d1f3c;
+    --blue2: #1a4a7a;
+    --blue3: #2563ab;
+    --blue4: #4a90d9;
+    --blue5: #93bbee;
+    --blue6: #c8dcf5;
+    --blue7: #e2eaf4;
+    --accent: #1a4a7a;
+    --red: #c0392b;
+    --orange: #b7791f;
+    --green: #1e6b45;
+    --muted: #5a7a9a;
+    --border: #b8cfe4;
+    --border2: #d0e2f4;
+    --white: #ffffff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Instrument Sans',sans-serif; background:var(--paper); color:var(--ink); min-height:100vh; }
+
+  /* NAV */
+  nav { background:var(--blue1); position:sticky; top:0; z-index:100; border-bottom:3px solid var(--blue4); }
+  .nav-header { padding:12px 32px 8px; border-bottom:1px solid #1e3a5c; }
+  .nav-title { font-family:'DM Mono',monospace; font-size:11px; color:var(--blue5); letter-spacing:0.1em; text-transform:uppercase; }
+  .nav-subtitle { font-family:'Fraunces',serif; font-size:18px; font-weight:600; color:#f0f4f9; margin-top:2px; }
+  .nav-tabs { display:flex; padding:0 32px; overflow-x:auto; }
+  .tab-btn { background:none; border:none; color:#6a9abc; font-family:'Instrument Sans',sans-serif; font-size:12px; font-weight:500; letter-spacing:0.05em; text-transform:uppercase; padding:11px 20px; cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-3px; white-space:nowrap; transition:color .2s,border-color .2s; }
+  .tab-btn:hover { color:#b8cfe4; }
+  .tab-btn.active { color:#f0f4f9; border-bottom-color:var(--blue4); }
+
+  .tab-content { display:none; }
+  .tab-content.active { display:block; }
+
+  /* HERO */
+  .page-hero { background:var(--blue1); padding:44px 32px 36px; border-bottom:1px solid #1e3a5c; }
+  .hero-label { font-family:'DM Mono',monospace; font-size:11px; color:var(--blue4); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:10px; }
+  .hero-title { font-family:'Fraunces',serif; font-size:34px; font-weight:600; color:#f0f4f9; line-height:1.18; max-width:700px; }
+  .hero-desc { font-size:14px; color:var(--blue5); margin-top:12px; max-width:620px; line-height:1.7; }
+
+  .container { max-width:1120px; margin:0 auto; padding:36px 32px; }
+
+  /* STAT CARDS */
+  .stats-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:36px; }
+  .stat-card { background:var(--white); border:1px solid var(--border2); border-radius:5px; padding:16px 18px; }
+  .stat-val { font-family:'Fraunces',serif; font-size:30px; font-weight:600; line-height:1; margin-bottom:4px; color:var(--blue2); }
+  .stat-lbl { font-size:11px; color:var(--muted); line-height:1.4; }
+
+  .section-title { font-family:'Fraunces',serif; font-size:22px; font-weight:600; color:var(--ink); margin-bottom:5px; }
+  .section-sub { font-size:13px; color:var(--muted); margin-bottom:22px; line-height:1.6; }
+
+  /* ISHIKAWA */
+  .ishikawa-wrap { background:var(--white); border:1px solid var(--border); border-radius:5px; padding:28px 20px 20px; margin-bottom:28px; overflow-x:auto; }
+  .fish-svg { width:100%; min-width:880px; }
+
+  /* CONCLUSIONES */
+  .concl-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:12px; }
+  .concl-card { background:var(--white); border:1px solid var(--border2); border-left:4px solid var(--blue3); padding:16px 18px; border-radius:0 5px 5px 0; }
+  .concl-label { font-family:'DM Mono',monospace; font-size:10px; color:var(--blue3); margin-bottom:6px; letter-spacing:0.06em; }
+  .concl-title { font-size:13px; font-weight:600; margin-bottom:4px; color:var(--ink); }
+  .concl-desc { font-size:12px; color:var(--muted); line-height:1.6; }
+
+  /* RANKING TABLE */
+  .ranking-table { width:100%; border-collapse:collapse; font-size:13px; background:var(--white); border:1px solid var(--border); border-radius:5px; overflow:hidden; margin-bottom:28px; }
+  .ranking-table thead tr { background:var(--blue1); color:#f0f4f9; }
+  .ranking-table th { padding:11px 14px; text-align:left; font-size:11px; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; }
+  .ranking-table td { padding:10px 14px; border-bottom:1px solid var(--border2); vertical-align:middle; cursor:pointer; }
+  .ranking-table tr:last-child td { border-bottom:none; }
+  .ranking-table tr.data-row:hover td { background:var(--cream); }
+  .rank-num { width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-size:13px; font-weight:600; }
+  .sev-bar { height:6px; background:var(--cream); border-radius:3px; overflow:hidden; width:110px; }
+  .sev-fill { height:100%; border-radius:3px; }
+
+  /* BADGE */
+  .badge { display:inline-block; font-size:10px; font-weight:600; padding:2px 8px; border-radius:2px; letter-spacing:0.04em; text-transform:uppercase; }
+  .badge-crit { background:#dce8f5; color:#0d2d52; }
+  .badge-mod  { background:#e8f0fa; color:#2563ab; }
+
+  /* CAT DOTS */
+  .cat-dot { width:11px; height:11px; border-radius:50%; display:inline-block; margin:1px; }
+
+  /* MODAL / POPOUT */
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(13,31,60,0.55); z-index:999; align-items:center; justify-content:center; }
+  .modal-overlay.open { display:flex; }
+  .modal-box { background:var(--white); border-radius:8px; max-width:680px; width:90%; max-height:88vh; overflow-y:auto; box-shadow:0 20px 60px rgba(13,31,60,0.25); }
+  .modal-header { background:var(--blue1); padding:20px 24px 16px; border-radius:8px 8px 0 0; display:flex; align-items:flex-start; justify-content:space-between; gap:12px; position:sticky; top:0; }
+  .modal-title { font-family:'Fraunces',serif; font-size:18px; font-weight:600; color:#f0f4f9; line-height:1.25; }
+  .modal-code { font-family:'DM Mono',monospace; font-size:11px; color:var(--blue5); margin-top:3px; }
+  .modal-close { background:none; border:none; color:#6a9abc; font-size:22px; cursor:pointer; padding:0 4px; line-height:1; flex-shrink:0; }
+  .modal-close:hover { color:#f0f4f9; }
+  .modal-body { padding:24px; }
+  .modal-metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:20px; }
+  .metric-card { background:var(--paper); border:1px solid var(--border2); border-radius:5px; padding:12px 14px; }
+  .metric-val { font-family:'Fraunces',serif; font-size:22px; font-weight:600; color:var(--blue2); }
+  .metric-lbl { font-size:11px; color:var(--muted); margin-top:2px; }
+  .modal-section { margin-bottom:16px; }
+  .modal-section-title { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.07em; color:var(--muted); margin-bottom:8px; border-bottom:1px solid var(--border2); padding-bottom:5px; }
+  .modal-tags { display:flex; flex-wrap:wrap; gap:5px; }
+  .modal-tag { font-size:11px; padding:3px 9px; border-radius:3px; background:var(--cream); color:var(--ink2); }
+  .modal-tag.alert { background:#dce8f5; color:#0d2d52; font-weight:500; }
+  .modal-tag.warn  { background:#e8f0fa; color:#1a4a7a; }
+  .modal-tag.ok    { background:#d8eed8; color:#1e5c33; }
+  .cats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .cat-cell { background:var(--paper); border:1px solid var(--border2); border-radius:4px; padding:10px 12px; }
+  .cat-cell-label { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:4px; }
+  .cat-cell-val { font-size:12px; font-weight:500; }
+  .cat-crit { border-left:3px solid #1a4a7a; }
+  .cat-mod  { border-left:3px solid #4a90d9; }
+  .cat-ok   { border-left:3px solid #93bbee; }
+
+  /* PLAN */
+  .plan-area { background:var(--white); border:1px solid var(--border); border-radius:5px; margin-bottom:16px; overflow:hidden; }
+  .plan-area-header { padding:15px 20px; display:flex; align-items:center; gap:14px; border-bottom:1px solid var(--border2); cursor:pointer; user-select:none; transition:background .15s; }
+  .plan-area-header:hover { background:var(--cream); }
+  .area-icon { width:34px; height:34px; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; background:var(--blue7); }
+  .plan-area-title { font-family:'Fraunces',serif; font-size:16px; font-weight:600; flex:1; color:var(--ink); }
+  .plan-area-resp { font-size:11px; color:var(--muted); margin-top:1px; }
+  .plan-area-body { padding:20px; display:none; }
+  .plan-area-body.open { display:block; }
+  .plan-actions { display:grid; gap:10px; }
+  .plan-action { border-left:3px solid var(--blue3); padding:12px 14px; background:var(--paper); border-radius:0 4px 4px 0; }
+  .plan-action-header { display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap; }
+  .plan-action-title { font-size:13px; font-weight:600; color:var(--ink); }
+  .plazo { font-family:'DM Mono',monospace; font-size:10px; font-weight:500; padding:2px 8px; border-radius:2px; letter-spacing:0.04em; }
+  .plazo-4  { background:#d8eed8; color:#1e5c33; }
+  .plazo-8  { background:#e8f0fa; color:#1a4a7a; }
+  .plazo-12 { background:#dce8f5; color:#0d2d52; }
+  .plan-action-desc { font-size:12px; color:var(--muted); line-height:1.6; margin-bottom:6px; }
+  .plan-ces { display:flex; flex-wrap:wrap; gap:4px; }
+  .plan-ce { font-size:10px; background:var(--cream); color:var(--muted); padding:1px 6px; border-radius:2px; }
+  .toggle-arrow { font-size:11px; color:var(--muted); transition:transform .2s; }
+  .toggle-arrow.open { transform:rotate(180deg); }
+  .plazo-pills { display:flex; gap:5px; align-items:center; flex-wrap:wrap; }
+  .warn-box { background:#e8f0fa; border:1px solid var(--blue5); border-radius:5px; padding:12px 16px; margin-bottom:22px; font-size:12px; color:var(--blue2); }
+
+  /* CAT LEGEND */
+  .cat-legend { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:20px; font-size:12px; color:var(--muted); }
+  .cat-legend-item { display:flex; align-items:center; gap:5px; }
+
+  ::-webkit-scrollbar { width:5px; height:5px; }
+  ::-webkit-scrollbar-track { background:var(--cream); }
+  ::-webkit-scrollbar-thumb { background:var(--blue5); border-radius:3px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-header">
+    <div class="nav-title">Proyecto de Modernización Educativa · Feb–Mar 2026</div>
+    <div class="nav-subtitle">Análisis de 22 Centros Escolares Auditados</div>
+  </div>
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('ishikawa',this)">① Causa raíz</button>
+    <button class="tab-btn" onclick="showTab('clasificacion',this)">② Clasificación y análisis por CE</button>
+    <button class="tab-btn" onclick="showTab('plan',this)">③ Plan de intervención</button>
+  </div>
+</nav>
+
+<!-- ══════════════════ TAB 1: ISHIKAWA ══════════════════ -->
+<div id="tab-ishikawa" class="tab-content active">
+  <div class="page-hero">
+    <div class="hero-label">Diagrama de causa raíz</div>
+    <div class="hero-title">¿Por qué los estudiantes no muestran avances en sus aprendizajes?</div>
+    <div class="hero-desc">Auditoría a 22 CE · Entrevistas a 22 directores, 79 docentes, 167 estudiantes · 167 clases observadas · Datos Teach, Coach, Tutoría Virtual, CML y EP1.</div>
+  </div>
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-val">22</div><div class="stat-lbl">Centros escolares auditados</div></div>
+      <div class="stat-card"><div class="stat-val">79</div><div class="stat-lbl">Docentes entrevistados</div></div>
+      <div class="stat-card"><div class="stat-val">167</div><div class="stat-lbl">Clases observadas</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:#c0392b">9%</div><div class="stat-lbl">Estudiantes que no saben leer</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--blue3)">52%</div><div class="stat-lbl">Asistencia promedio tutoría virtual</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--blue3)">34%</div><div class="stat-lbl">Docentes con Teach Bajo</div></div>
+    </div>
+
+    <div class="section-title">Espina de Ishikawa</div>
+    <div class="section-sub">Seis categorías de causas que explican los bajos resultados en las pruebas de evaluación.</div>
+
+    <div class="ishikawa-wrap">
+      <svg class="fish-svg" viewBox="0 0 1200 580" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- ═══ ESPINA CENTRAL ═══ -->
+  <line x1="40" y1="290" x2="1110" y2="290" stroke="#1a3a5c" stroke-width="4"/>
+  <polygon points="1110,290 1090,278 1090,302" fill="#1a4a7a"/>
+
+  <!-- CABEZA -->
+  <rect x="1113" y="252" width="80" height="76" rx="5" fill="#1a4a7a"/>
+  <text x="1153" y="278" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="white" font-weight="600">Bajos</text>
+  <text x="1153" y="294" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="white" font-weight="600">resultados</text>
+  <text x="1153" y="310" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="white" font-weight="600">en EP</text>
+
+  <!-- ══════════════════════════════════════════════════════════
+       CATEGORÍAS SUPERIORES
+       Espinas diagonales hacia arriba, textos ENCIMA de la espina central
+       todos alineados a la IZQUIERDA de su espina vertical
+  ══════════════════════════════════════════════════════════ -->
+
+  <!-- ── GESTIÓN DIRECTIVA · ancla x=180 ── -->
+  <!-- espina diagonal -->
+  <line x1="180" y1="290" x2="180" y2="120" stroke="#0d2d52" stroke-width="2.5"/>
+  <!-- caja categoría -->
+  <rect x="60" y="36" width="240" height="54" rx="5" fill="#0d2d52"/>
+  <text x="180" y="60" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="13" fill="white" font-weight="600">Gestión directiva</text>
+  <text x="180" y="79" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="#93bbee">64% con sobrecarga administrativa</text>
+  <!-- líneas horizontales de sub-espinas: salen de la espina vertical hacia la derecha -->
+  <line x1="180" y1="160" x2="210" y2="160" stroke="#0d2d52" stroke-width="1.3"/>
+  <text x="215" y="164" font-family="Instrument Sans,sans-serif" font-size="11" fill="#0d2d52">8/16 directores con gestión promedio</text>
+  <line x1="180" y1="188" x2="210" y2="188" stroke="#0d2d52" stroke-width="1.3"/>
+  <text x="215" y="192" font-family="Instrument Sans,sans-serif" font-size="11" fill="#0d2d52">13/22 CE con retraso curricular</text>
+  <line x1="180" y1="216" x2="210" y2="216" stroke="#0d2d52" stroke-width="1.3"/>
+  <text x="215" y="220" font-family="Instrument Sans,sans-serif" font-size="11" fill="#0d2d52">7/22 CE sin planta docente completa</text>
+  <line x1="180" y1="244" x2="210" y2="244" stroke="#0d2d52" stroke-width="1.3"/>
+  <text x="215" y="248" font-family="Instrument Sans,sans-serif" font-size="11" fill="#0d2d52">8/22 CE con aulas integradas</text>
+
+  <!-- ── DOCENTES · ancla x=520 ── -->
+  <line x1="520" y1="290" x2="520" y2="120" stroke="#1a4a7a" stroke-width="2.5"/>
+  <rect x="380" y="36" width="280" height="54" rx="5" fill="#1a4a7a"/>
+  <text x="520" y="60" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="13" fill="white" font-weight="600">Docentes</text>
+  <text x="520" y="79" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="#93bbee">34% Teach Bajo · score promedio 6.9/10</text>
+  <!-- sub-espinas hacia la derecha -->
+  <line x1="520" y1="155" x2="550" y2="155" stroke="#1a4a7a" stroke-width="1.3"/>
+  <text x="555" y="159" font-family="Instrument Sans,sans-serif" font-size="11" fill="#1a4a7a">19/70 sin monitoreo LXP en clase</text>
+  <line x1="520" y1="183" x2="550" y2="183" stroke="#1a4a7a" stroke-width="1.3"/>
+  <text x="555" y="187" font-family="Instrument Sans,sans-serif" font-size="11" fill="#1a4a7a">16/70 docentes sin guion didáctico</text>
+  <line x1="520" y1="211" x2="550" y2="211" stroke="#1a4a7a" stroke-width="1.3"/>
+  <text x="555" y="215" font-family="Instrument Sans,sans-serif" font-size="11" fill="#1a4a7a">15/70 estudiantes oyentes pasivos</text>
+  <line x1="520" y1="239" x2="550" y2="239" stroke="#1a4a7a" stroke-width="1.3"/>
+  <text x="555" y="243" font-family="Instrument Sans,sans-serif" font-size="11" fill="#1a4a7a">5/22 CE con avance nominal sin finalización real</text>
+
+  <!-- ── CONDICIONES DE PRUEBA · ancla x=860 ── -->
+  <line x1="860" y1="290" x2="860" y2="120" stroke="#2563ab" stroke-width="2.5"/>
+  <rect x="716" y="36" width="290" height="54" rx="5" fill="#2563ab"/>
+  <text x="861" y="60" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="13" fill="white" font-weight="600">Condiciones de prueba</text>
+  <text x="861" y="79" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="#c8dcf5">38% prueba se cerró · 33% sin internet</text>
+  <!-- sub-espinas hacia la derecha -->
+  <line x1="860" y1="155" x2="890" y2="155" stroke="#2563ab" stroke-width="1.3"/>
+  <text x="895" y="159" font-family="Instrument Sans,sans-serif" font-size="11" fill="#2563ab">30/79 prueba cerrada durante aplicación</text>
+  <line x1="860" y1="183" x2="890" y2="183" stroke="#2563ab" stroke-width="1.3"/>
+  <text x="895" y="187" font-family="Instrument Sans,sans-serif" font-size="11" fill="#2563ab">26/79 internet falló durante la prueba</text>
+  <line x1="860" y1="211" x2="890" y2="211" stroke="#2563ab" stroke-width="1.3"/>
+  <text x="895" y="215" font-family="Instrument Sans,sans-serif" font-size="11" fill="#2563ab">9/22 CE sin computadoras el día de la prueba</text>
+  <line x1="860" y1="239" x2="890" y2="239" stroke="#2563ab" stroke-width="1.3"/>
+  <text x="895" y="243" font-family="Instrument Sans,sans-serif" font-size="11" fill="#2563ab">26/167 estudiantes sin informar de la prueba</text>
+
+  <!-- ══════════════════════════════════════════════════════════
+       CATEGORÍAS INFERIORES
+       Espinas verticales hacia abajo, textos DEBAJO de la espina central
+       todos alineados a la IZQUIERDA de su espina vertical
+  ══════════════════════════════════════════════════════════ -->
+
+  <!-- ── CONDICIONES ESTUDIANTES · ancla x=180 ── -->
+  <line x1="180" y1="290" x2="180" y2="460" stroke="#4a90d9" stroke-width="2.5"/>
+  <rect x="55" y="490" width="254" height="54" rx="5" fill="#4a90d9"/>
+  <text x="182" y="514" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="13" fill="white" font-weight="600">Condiciones estudiantes</text>
+  <text x="182" y="533" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="#dceeff">57% nerviosos · 9% no leen · 16% vulnerables</text>
+  <!-- sub-espinas: salen a la DERECHA -->
+  <line x1="180" y1="330" x2="210" y2="330" stroke="#4a90d9" stroke-width="1.3"/>
+  <text x="215" y="334" font-family="Instrument Sans,sans-serif" font-size="11" fill="#2563ab">95/167 estudiantes nerviosos en prueba</text>
+  <line x1="180" y1="358" x2="210" y2="358" stroke="#4a90d9" stroke-width="1.3"/>
+  <text x="215" y="362" font-family="Instrument Sans,sans-serif" font-size="11" fill="#2563ab">45/167 contenido no visto en clases</text>
+  <line x1="180" y1="386" x2="210" y2="386" stroke="#4a90d9" stroke-width="1.3"/>
+  <text x="215" y="390" font-family="Instrument Sans,sans-serif" font-size="11" fill="#2563ab">29/167 dificultad para entender la pregunta</text>
+  <line x1="180" y1="414" x2="210" y2="414" stroke="#4a90d9" stroke-width="1.3"/>
+  <text x="215" y="418" font-family="Instrument Sans,sans-serif" font-size="11" fill="#2563ab">6% con inasistencia crítica ≥5 días en Febrero</text>
+
+  <!-- ── RECURSOS TECNOLÓGICOS · ancla x=520 ── -->
+  <line x1="520" y1="290" x2="520" y2="460" stroke="#4a7fba" stroke-width="2.5"/>
+  <rect x="374" y="490" width="294" height="54" rx="5" fill="#4a7fba"/>
+  <text x="521" y="514" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="13" fill="white" font-weight="600">Recursos tecnológicos</text>
+  <text x="521" y="533" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="#dceeff">5% alumnos sin PC · 14% docentes sin PC</text>
+  <!-- sub-espinas a la derecha -->
+  <line x1="520" y1="330" x2="550" y2="330" stroke="#4a7fba" stroke-width="1.3"/>
+  <text x="555" y="334" font-family="Instrument Sans,sans-serif" font-size="11" fill="#1a4a7a">266 estudiantes sin computadora (5% población)</text>
+  <line x1="520" y1="358" x2="550" y2="358" stroke="#4a7fba" stroke-width="1.3"/>
+  <text x="555" y="362" font-family="Instrument Sans,sans-serif" font-size="11" fill="#1a4a7a">221 sin acceso LXP correcto</text>
+  <line x1="520" y1="386" x2="550" y2="386" stroke="#4a7fba" stroke-width="1.3"/>
+  <text x="555" y="390" font-family="Instrument Sans,sans-serif" font-size="11" fill="#1a4a7a">17 docentes sin computadora (14%)</text>
+
+  <!-- ── TUTORÍA Y FORMACIÓN · ancla x=860 ── -->
+  <line x1="860" y1="290" x2="860" y2="460" stroke="#5a8fc0" stroke-width="2.5"/>
+  <rect x="714" y="490" width="294" height="54" rx="5" fill="#5a8fc0"/>
+  <text x="861" y="514" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="13" fill="white" font-weight="600">Tutoría y formación</text>
+  <text x="861" y="533" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="#dceeff">100% Coach bajo avance · 52% tutoría virtual</text>
+  <!-- sub-espinas a la derecha -->
+  <line x1="860" y1="330" x2="890" y2="330" stroke="#5a8fc0" stroke-width="1.3"/>
+  <text x="895" y="334" font-family="Instrument Sans,sans-serif" font-size="11" fill="#1a4a7a">21/22 CE con asistencia tutoría &lt;80%</text>
+  <line x1="860" y1="358" x2="890" y2="358" stroke="#5a8fc0" stroke-width="1.3"/>
+  <text x="895" y="362" font-family="Instrument Sans,sans-serif" font-size="11" fill="#1a4a7a">Promedio: 3 sesiones Coach (meta: 7)</text>
+  <line x1="860" y1="386" x2="890" y2="386" stroke="#5a8fc0" stroke-width="1.3"/>
+  <text x="895" y="390" font-family="Instrument Sans,sans-serif" font-size="11" fill="#1a4a7a">28% docentes indica horario dificulta asistencia</text>
+
+</svg>
+    </div>
+
+    <div class="section-title">Conclusiones principales</div>
+    <div class="section-sub">Seis hallazgos estructurales que explican la brecha entre el potencial del modelo y los resultados actuales.</div>
+    <div class="concl-grid">
+      <div class="concl-card"><div class="concl-label">01 — Causa raíz principal</div><div class="concl-title">Lectoescritura</div><div class="concl-desc">9% no sabe leer. 4 CE superan umbral RTI (15%). Sin lectura no hay comprensión de instrucciones ni de la prueba.</div></div>
+      <div class="concl-card"><div class="concl-label">02 — Indicador engañoso</div><div class="concl-title">Avance nominal ≠ aprendizaje real</div><div class="concl-desc">5 CE con avance registrado pero finalización real &lt;80%. El 45% de estudiantes dice no haber visto los contenidos de la prueba.</div></div>
+      <div class="concl-card"><div class="concl-label">03 — Acompañamiento</div><div class="concl-title">Tratamiento insuficiente</div><div class="concl-desc">3 sesiones Coach promedio (meta: 7). Asistencia tutoría virtual: 52%. No es posible medir impacto del tratamiento.</div></div>
+      <div class="concl-card"><div class="concl-label">04 — Gestión</div><div class="concl-title">Director como factor diferenciador</div><div class="concl-desc">8/16 directores con gestión promedio. 64% limita presencia en aula por carga administrativa de la Departamental.</div></div>
+      <div class="concl-card"><div class="concl-label">05 — Tecnología</div><div class="concl-title">Brecha tecnológica no resuelta</div><div class="concl-desc">266 estudiantes sin PC. 221 sin acceso correcto a LXP. 5% de la población estudiantil afectada en ambos casos.</div></div>
+      <div class="concl-card"><div class="concl-label">06 — Contexto</div><div class="concl-title">Condiciones sociales adversas</div><div class="concl-desc">16% en vulnerabilidad severa: padres en CECOT, trabajo infantil, inestabilidad familiar generalizada.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ TAB 2: CLASIFICACIÓN + CE ══════════════════ -->
+<div id="tab-clasificacion" class="tab-content">
+  <div class="page-hero">
+    <div class="hero-label">Clasificación y análisis por CE</div>
+    <div class="hero-title">Ranking de los 21 CE por nivel de intervención requerida</div>
+    <div class="hero-desc">Del menos al más crítico. Haz clic en cualquier CE para ver su diagnóstico completo con indicadores, factores de riesgo y categorías de intervención.</div>
+  </div>
+  <div class="container">
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px">
+      <div style="background:var(--white);border:1px solid var(--border2);border-top:3px solid var(--blue5);padding:14px 16px;border-radius:0 0 5px 5px">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--blue3);margin-bottom:6px;letter-spacing:.06em">CATEGORÍA A — INMEDIATA</div>
+        <div style="font-size:12px;font-weight:600;margin-bottom:2px">A1 Equipos / LXP</div><div style="font-size:11px;color:var(--muted);margin-bottom:8px">Entrega equipos, credenciales, carga académica.</div>
+        <div style="font-size:12px;font-weight:600;margin-bottom:2px">A2 Conectividad</div><div style="font-size:11px;color:var(--muted)">Diagnóstico y resolución fallas internet.</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border2);border-top:3px solid var(--blue4);padding:14px 16px;border-radius:0 0 5px 5px">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--blue3);margin-bottom:6px;letter-spacing:.06em">CATEGORÍA B — CORTO PLAZO</div>
+        <div style="font-size:12px;font-weight:600;margin-bottom:2px">B1 Tutoría / Coach</div><div style="font-size:11px;color:var(--muted);margin-bottom:8px">Asistencia y sesiones Coach presenciales.</div>
+        <div style="font-size:12px;font-weight:600;margin-bottom:2px">B2 Retraso curricular</div><div style="font-size:11px;color:var(--muted)">Plan de recuperación por sección.</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border2);border-top:3px solid var(--blue2);padding:14px 16px;border-radius:0 0 5px 5px">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--blue3);margin-bottom:6px;letter-spacing:.06em">CATEGORÍA C — LARGO PLAZO</div>
+        <div style="font-size:12px;font-weight:600;margin-bottom:2px">C1 Infraestructura física</div><div style="font-size:11px;color:var(--muted);margin-bottom:8px">Gestión con MINED/Departamental.</div>
+        <div style="font-size:12px;font-weight:600;margin-bottom:2px">C2 Calidad docente (Teach)</div><div style="font-size:11px;color:var(--muted)">Cambio pedagógico sostenido 3–6 meses.</div>
+      </div>
+    </div>
+
+    <div class="cat-legend">
+      <div class="cat-legend-item"><span class="cat-dot" style="background:#0d2d52"></span>Intervención crítica</div>
+      <div class="cat-legend-item"><span class="cat-dot" style="background:#4a90d9"></span>Intervención moderada</div>
+      <div class="cat-legend-item"><span class="cat-dot" style="background:#93bbee"></span>Sin intervención requerida</div>
+    </div>
+
+    <table class="ranking-table" id="ranking-table">
+      <thead><tr>
+        <th style="width:5%">#</th>
+        <th style="width:28%">Centro escolar</th>
+        <th style="width:12%">Nivel</th>
+        <th style="width:8%">EP1</th>
+        <th style="width:12%">Teach</th>
+        <th style="width:18%">A1 · A2 · B1 · B2 · C1 · C2</th>
+        <th style="width:17%">Severidad</th>
+      </tr></thead>
+      <tbody id="ranking-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════ TAB 3: PLAN ══════════════════ -->
+<div id="tab-plan" class="tab-content">
+  <div class="page-hero">
+    <div class="hero-label">Plan de intervención</div>
+    <div class="hero-title">Acciones por área, responsable y plazo</div>
+    <div class="hero-desc">Teoría de cambio en tres horizontes: 4 semanas (bloqueos inmediatos sin costo adicional), 8 semanas (mejora de proceso), 12 semanas (cambios estructurales vía MINED).</div>
+  </div>
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px;font-size:12px">
+      <div style="background:var(--white);border:1px solid var(--border2);border-left:4px solid #1e5c33;padding:12px 16px;border-radius:0 5px 5px 0">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:#1e5c33;margin-bottom:4px">4 SEMANAS — CORTO</div>
+        <div style="font-weight:600;margin-bottom:2px;color:var(--ink)">Sin costo adicional</div>
+        <div style="color:var(--muted)">Redirigir recursos existentes. Despejar bloqueos técnicos y de proceso.</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border2);border-left:4px solid var(--blue3);padding:12px 16px;border-radius:0 5px 5px 0">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--blue3);margin-bottom:4px">8 SEMANAS — MEDIANO</div>
+        <div style="font-weight:600;margin-bottom:2px;color:var(--ink)">Cambios de proceso</div>
+        <div style="color:var(--muted)">Coordinación interna. Primeros efectos medibles.</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border2);border-left:4px solid var(--blue1);padding:12px 16px;border-radius:0 5px 5px 0">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--blue2);margin-bottom:4px">12 SEMANAS — LARGO</div>
+        <div style="font-weight:600;margin-bottom:2px;color:var(--ink)">Gestión externa</div>
+        <div style="color:var(--muted)">MINED / Departamental. Cambios estructurales y evaluación de impacto EP2.</div>
+      </div>
+    </div>
+    <div class="warn-box">⚠ CE con aulas integradas (Amayito, Gilberto Vásquez, La Zunganera, El Guaje, El Chilamate) quedan diferidos para intervención especializada multigrado en 2027.</div>
+    <div id="plan-areas"></div>
+  </div>
+</div>
+
+<!-- ══════════════════ MODAL ══════════════════ -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-box" id="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="modal-title"></div>
+        <div class="modal-code" id="modal-code"></div>
+      </div>
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════
+const CE = [
+  // CRÍTICOS ordenados de menor a mayor criticidad
+  {cod:"11994",nom:"C.E. Caserío La Zunganera",nivel:"critico",sev:22,ep:42.8,cml:43.1,teach:6.6,teachNiv:"Medio",teachBajo:33,director:"Excelente",lecto:25.4,comp:0,tutoria:91.7,coach:1,cats:{A1:"crit",A2:"ok",B1:"ok",B2:"ok",C1:"ok",C2:"mod"},tags:["25.4% sin leer — supera RTI","4/5 aulas integradas","Carga incorrecta LXP","Tutoría 91.7% — fortaleza","Director excelente"],notas:"CE escalado desde naranja por analfabetismo 25.4% superando umbral RTI. Fortalezas: tutoría más alta del grupo y director excelente. La carga incorrecta en LXP es falla del proyecto, no del CE."},
+  {cod:"11406",nom:"C.E. Col. Veracruz",nivel:"critico",sev:32,ep:43.2,cml:45.7,teach:7.2,teachNiv:"Medio",teachBajo:25,director:"Pendiente",lecto:8,comp:3.4,tutoria:37.5,coach:2.82,cats:{A1:"crit",A2:"mod",B1:"crit",B2:"crit",C1:"mod",C2:"mod"},tags:["3B: 18/25 sin leer + 33 clases retraso Mate","65 alumnos sin PC","Internet intermitente","Retraso -4 Len / -2 Mat","Director sin evaluar"],notas:"Sección 3B concentra la mayor combinación de riesgo del grupo naranja escalado: analfabetismo extremo más retraso curricular severo. El CE como un todo puede ser moderado, pero 3B requiere intervención de emergencia."},
+  {cod:"70001",nom:"Complejo Cantón Los Mangos",nivel:"critico",sev:38,ep:44.6,cml:44.1,teach:7.8,teachNiv:"Medio",teachBajo:17,director:"Promedio",lecto:7.4,comp:0,tutoria:70.8,coach:2.83,cats:{A1:"ok",A2:"mod",B1:"mod",B2:"crit",C1:"mod",C2:"mod"},tags:["2A: 0 clases reales Lenguaje","42% en vulnerabilidad","Problemas eléctricos aulas","Tutoría 70.8%"],notas:"Menos crítico del grupo rojo. Teach 7.8 es una fortaleza. El problema central es la brecha entre avance nominal y aprendizaje real en 2A (39 registradas, 0 completadas Lenguaje)."},
+  {cod:"11680",nom:"C.E. República de Chile",nivel:"critico",sev:46,ep:43.7,cml:44.1,teach:5.8,teachNiv:"Bajo",teachBajo:57,director:"Promedio",lecto:4,comp:8.9,tutoria:64.3,coach:null,cats:{A1:"mod",A2:"ok",B1:"mod",B2:"ok",C1:"crit",C2:"crit"},tags:["Teach 5.8 — 57% Bajo","Infra deteriorada — filtraciones, polilla","9% sin PC / 7% sin LXP","Directora sin acceso chatbot"],notas:"Sin retraso curricular y conectividad OK son fortalezas. El problema principal es la combinación de Teach bajo con infraestructura deteriorada. La directora no puede usar el chatbot por problema de registro — acción inmediata del proyecto."},
+  {cod:"11453",nom:"C.E. Prof. Alberto Montiel V.",nivel:"critico",sev:55,ep:41.7,cml:41.4,teach:6.6,teachNiv:"Medio",teachBajo:36,director:"Excelente",lecto:6.5,comp:0,tutoria:35.4,coach:2.67,cats:{A1:"mod",A2:"crit",B1:"crit",B2:"mod",C1:"mod",C2:"mod"},tags:["Internet caído — prueba no realizada","5A sin clases en plataforma","Tutoría 35.4%","Director excelente"],notas:"CE escalado desde naranja. El problema es de conectividad — falla del proyecto/Departamental. Director excelente pero internet caído anuló la prueba. 5A sin ninguna clase en plataforma es el bloqueo curricular más urgente."},
+  {cod:"68097",nom:"C.E. Cantón Segura",nivel:"critico",sev:62,ep:42.7,cml:44.1,teach:4.1,teachNiv:"Bajo",teachBajo:100,director:"Excelente",lecto:6,comp:5.6,tutoria:37.5,coach:4,cats:{A1:"mod",A2:"mod",B1:"crit",B2:"mod",C1:"mod",C2:"crit"},tags:["Teach 4.1 — el más bajo de los 22 CE","100% docentes en nivel Bajo","37.5% asistencia tutoría","Director cubre 5 grados","Planta incompleta"],notas:"El Teach extremadamente bajo es la prioridad número 1. A pesar del director excelente, la metodología no está siendo implementada. Con 100% de docentes en Bajo, la tutoría presencial intensiva es urgente."},
+  {cod:"12124",nom:"C.E. Catarino de Jesús Ortíz",nivel:"critico",sev:68,ep:42.9,cml:46.7,teach:7.75,teachNiv:"Medio",teachBajo:0,director:"Excelente",lecto:24,comp:15,tutoria:null,coach:0.83,cats:{A1:"crit",A2:"ok",B1:"crit",B2:"crit",C1:"ok",C2:"ok"},tags:["-24 clases Lenguaje — el mayor retraso de los 22 CE","24% sin leer — supera umbral RTI","15% sin PC","Coach 0.83 sesiones","Director excelente","Infra OK / Teach 7.75"],notas:"El retraso de -24 clases en Lenguaje es el más grave de todos los 22 CE. Combinado con 24% de analfabetismo (supera RTI) y 36% de vulnerabilidad, tiene tres factores que individualmente justifican alerta máxima. La buena infraestructura y el Teach alto son activos reales para la intervención."},
+  {cod:"11976",nom:"C.E. Dr. Gilberto Vásquez",nivel:"critico",sev:75,ep:41.2,cml:44.7,teach:6.4,teachNiv:"Medio",teachBajo:33,director:"Pendiente",lecto:12,comp:0,tutoria:null,coach:0,cats:{A1:"ok",A2:"mod",B1:"crit",B2:"ok",C1:"crit",C2:"mod"},tags:["Sin electricidad en aulas","Sin muro perimetral","Sin baños para docentes","57% en vulnerabilidad — el más alto","100% aulas integradas","0 sesiones Coach en Febrero"],notas:"La infraestructura más severa del grupo: sin electricidad, sin muro perimetral, sin baños para docentes. Con 57% de vulnerabilidad y 100% de aulas integradas, acumula las condiciones más adversas del grupo. Director sin evaluar."},
+  {cod:"70046",nom:"C.E. Cantón Azacualpa",nivel:"critico",sev:82,ep:40.4,cml:44.4,teach:8.64,teachNiv:"Alto",teachBajo:0,director:"Promedio",lecto:9,comp:0.3,tutoria:65,coach:1.8,cats:{A1:"ok",A2:"crit",B1:"mod",B2:"crit",C1:"crit",C2:"ok"},tags:["Teach 8.64 — fortaleza clave","4A sin ninguna clase de Matemáticas","Sin agua potable","Sin electricidad en 2 aulas","29% en vulnerabilidad","Coach 1.8 sesiones"],notas:"El caso más paradójico: Teach más alto del grupo (8.64, 100% Alto) pero EP crítico. La calidad docente es real, pero la infraestructura crítica y el retraso curricular extremo (4A sin Matemáticas) lo anulan completamente. El Coach es urgente para aprovechar el potencial docente."},
+  {cod:"11390",nom:"Complejo Col. San Felipe",nivel:"critico",sev:90,ep:39.7,cml:45.6,teach:7.1,teachNiv:"Medio",teachBajo:36,director:"Pendiente",lecto:0,comp:19.2,tutoria:40.9,coach:3.5,cats:{A1:"crit",A2:"mod",B1:"mod",B2:"crit",C1:"crit",C2:"mod"},tags:["19% sin PC / 17% sin LXP — los más altos","Infra dañada desde 2020","9B -23 clases / 9A -14 clases","Avance nominal 40 vs ~3 reales","5 categorías activas simultáneas","Director sin evaluar"],notas:"El CE con mayor acumulación de categorías críticas simultáneas. La brecha entre avance nominal y real (40 clases registradas vs ~3 completadas) es la mayor señal de alarma. Mayor déficit de equipos y LXP de todos los 22 CE. Infraestructura dañada desde 2020 sin reparar."},
+  {cod:"70097",nom:"C.E. Caserío Amayito",nivel:"critico",sev:100,ep:35.0,cml:35.8,teach:5.4,teachNiv:"Bajo",teachBajo:100,director:"Promedio",lecto:41,comp:0,tutoria:66.7,coach:null,cats:{A1:"ok",A2:"crit",B1:"crit",B2:"crit",C1:"crit",C2:"crit"},tags:["EP 35.0 — el más bajo de los 22 CE","41% sin leer — supera RTI por 3x","Teach 5.4 — 100% Bajo","Sin agua potable / acceso difícil","90% padres en CECOT","Director atiende 70 alumnos solo"],notas:"El caso más crítico del grupo. EP 35.0 es el más bajo de todos los 22 CE. El 41% de analfabetismo supera el umbral RTI por casi 3 veces. La combinación de Teach 100% Bajo + infraestructura sin agua + vulnerabilidad extrema (90% padres en CECOT) exige intervención de emergencia multidimensional."},
+  // MODERADOS
+  {cod:"11336",nom:"C.E. Colonia Las Cañas",nivel:"moderado",sev:18,ep:44.1,cml:47.6,teach:7.75,teachNiv:"Medio",teachBajo:17,director:"Promedio",lecto:12.3,comp:0.9,tutoria:75,coach:2.4,cats:{A1:"ok",A2:"ok",B1:"ok",B2:"ok",C1:"ok",C2:"mod"},tags:["Tutoría 75% — mejor del grupo moderado","Teach 7.75 / 50% Alto","Infra funcional completa","Lecto 12.3%","Comunicación directora difícil"],notas:"El menos crítico del grupo moderado. Infraestructura OK, tutoría alta y Teach bueno. La principal alerta es la lectoescritura (12.3%) y la dificultad de comunicación con la directora."},
+  {cod:"11765",nom:"C.E. Cantón Arenal",nivel:"moderado",sev:24,ep:44.2,cml:44.9,teach:6.8,teachNiv:"Medio",teachBajo:17,director:"Promedio",lecto:6.4,comp:4.5,tutoria:62.5,coach:2.83,cats:{A1:"ok",A2:"ok",B1:"mod",B2:"ok",C1:"ok",C2:"mod"},tags:["Infra funcional completa","Sin retraso curricular","Lecto 6.4%","Teach: 83% Medio, 0% Alto — estancado","Tutoría 62.5%"],notas:"CE con buenas condiciones estructurales pero resultados no destacados. La ausencia de clases Teach en nivel Alto sugiere estancamiento pedagógico. Incrementar acompañamiento presencial para llevar docentes de Medio a Alto."},
+  {cod:"11992",nom:"C.E. Cantón Nuevo Edén",nivel:"moderado",sev:30,ep:44.1,cml:42.5,teach:6.15,teachNiv:"Medio",teachBajo:50,director:"Excelente",lecto:5.6,comp:5.6,tutoria:25,coach:3.75,cats:{A1:"crit",A2:"ok",B1:"crit",B2:"ok",C1:"ok",C2:"mod"},tags:["Director excelente","Carga académica incorrecta desde inicio (proyecto)","Tutoría 25% — la más baja","Teach 50% Bajo","Infra funcional"],notas:"El problema principal es técnico del proyecto (carga incorrecta en LXP desde inicio de año). Con director excelente e infraestructura OK, es uno de los CE con mayor potencial de mejora rápida si se resuelven los bloqueos técnicos."},
+  {cod:"11740",nom:"C.E. Profª María Inocencia de Parede",nivel:"moderado",sev:34,ep:37.6,cml:47.7,teach:6.4,teachNiv:"Medio",teachBajo:50,director:"Excelente",lecto:0.7,comp:0,tutoria:18.75,coach:null,cats:{A1:"ok",A2:"crit",B1:"crit",B2:"crit",C1:"ok",C2:"mod"},tags:["Problema de conectividad es del proyecto","Director excelente y proactiva","3A -35 clases Mate / 3B -22 Len","Tutoría 18.75% — la más baja del grupo","2 pruebas canceladas"],notas:"Clasificada como naranja porque el problema principal es externo al CE (conectividad del proyecto). Director excelente. El retraso curricular severo en 3A y 3B es consecuencia de las fallas de conectividad, no de gestión deficiente."},
+  {cod:"11935",nom:"Instituto Nacional de Olocuilta",nivel:"moderado",sev:40,ep:44.5,cml:55.7,teach:6.2,teachNiv:"Medio",teachBajo:33,director:"Pendiente",lecto:0,comp:0,tutoria:37.5,coach:null,cats:{A1:"ok",A2:"ok",B1:"mod",B2:"mod",C1:"ok",C2:"mod"},tags:["Sin analfabetismo","Retraso -9 clases Matemáticas","Sin pantallas entregadas (proyecto)","Tutoría 37.5%","Director sin evaluar"],notas:"Condiciones generalmente favorables. Sin analfabetismo es una fortaleza clave. El retraso en Matemáticas (-9 clases) y la baja asistencia a tutoría son las alertas principales."},
+  {cod:"11474",nom:"C.E. Cantón Las Barrosas",nivel:"moderado",sev:46,ep:44.4,cml:43.4,teach:6.3,teachNiv:"Medio",teachBajo:25,director:"Promedio",lecto:12.6,comp:5.8,tutoria:87.5,coach:4,cats:{A1:"mod",A2:"ok",B1:"ok",B2:"ok",C1:"ok",C2:"mod"},tags:["Tutoría 87.5% — única sobre meta 80%","Coach más alto del grupo (4 sesiones)","Crítico en ambas pruebas — paradoja","Lecto 12.6%","Infra funcional"],notas:"La paradoja del grupo: mejor tutoría y Coach, pero crítico en pruebas. Esto sugiere que el problema no es el proceso de formación sino la calidad del aprendizaje en aula cuando el tutor no está presente. Requiere auditoría de implementación en aula."},
+  {cod:"11679",nom:"Complejo Rep. Costa Rica",nivel:"moderado",sev:52,ep:42.7,cml:46.5,teach:6.2,teachNiv:"Medio",teachBajo:57,director:"Excelente",lecto:10,comp:12.2,tutoria:59.4,coach:3.4,cats:{A1:"crit",A2:"ok",B1:"mod",B2:"ok",C1:"mod",C2:"crit"},tags:["16.2% inasistencia — la más alta de los 22 CE","12.2% sin PC — alto para moderado","57% Teach Bajo","Director excelente","Sin retraso curricular"],notas:"La inasistencia crítica del 16.2% es el mayor riesgo — el más alto de todos los 22 CE. 57% de docentes con Teach Bajo es preocupante pero el director excelente es el principal activo para la mejora."},
+  {cod:"70042",nom:"C.E. Plan del Mango",nivel:"moderado",sev:57,ep:43.2,cml:45.5,teach:6.4,teachNiv:"Medio",teachBajo:50,director:"Pendiente",lecto:12.4,comp:4.6,tutoria:50,coach:3,cats:{A1:"mod",A2:"ok",B1:"mod",B2:"mod",C1:"ok",C2:"mod"},tags:["22 alumnos cruzan río — inasistencia lluvia","7 docentes sin equipo","13 alumnos carga incorrecta en LXP","Lecto 12.4%","Director sin evaluar"],notas:"El riesgo geográfico es real: 22 alumnos cruzan un río para llegar, y cuando llueve no asisten. Es un factor estructural que el proyecto no puede resolver directamente. La carga incorrecta y los equipos son accionables."},
+  {cod:"70080",nom:"C.E. Cantón El Guaje",nivel:"moderado",sev:65,ep:41.3,cml:42.0,teach:8.75,teachNiv:"Alto",teachBajo:0,director:"Promedio",lecto:9.9,comp:5.4,tutoria:68.75,coach:3,cats:{A1:"mod",A2:"crit",B1:"mod",B2:"mod",C1:"mod",C2:"ok"},tags:["Teach 8.75 — el más alto de los 22 CE","Director cubre 7°, 8°, 9° + integrada 2°-3°","Prueba suspendida por internet","Planta docente incompleta","5km zona rural"],notas:"El Teach más alto de todos los 22 CE es la mayor fortaleza. El problema es estructural: planta incompleta que obliga al director a cubrir 5 grados. La prueba fue suspendida por internet — resultados del día 1 registrados sin posibilidad de repetir."},
+  {cod:"11934",nom:"C.E. Cantón El Chilamate",nivel:"moderado",sev:72,ep:44.6,cml:50.8,teach:7.5,teachNiv:"Medio",teachBajo:33,director:"Pendiente",lecto:17.5,comp:0,tutoria:41.7,coach:3,cats:{A1:"ok",A2:"ok",B1:"mod",B2:"crit",C1:"mod",C2:"mod"},tags:["17.5% sin leer — supera umbral RTI","2 de 3 docentes jubiladas","Avance nominal vs real: brecha severa","Sin agua potable","Aulas integradas","Tutoría 41.7%"],notas:"El más crítico del grupo moderado. La lectoescritura de 17.5% supera el umbral RTI. La combinación de 2 docentes jubiladas más aulas integradas crea un riesgo metodológico real. La brecha entre avance nominal y finalización real es una señal de alerta importante."},
+];
+
+const CAT_INFO = {
+  A1:{label:"Equipos / LXP",plazo:"Inmediata"},
+  A2:{label:"Conectividad",plazo:"Inmediata"},
+  B1:{label:"Tutoría / Coach",plazo:"Corto"},
+  B2:{label:"Retraso curricular",plazo:"Corto"},
+  C1:{label:"Infraestructura",plazo:"Largo"},
+  C2:{label:"Calidad Teach",plazo:"Largo"},
+};
+const CAT_COL = {crit:"#0d2d52",mod:"#4a90d9",ok:"#93bbee"};
+const CAT_BG  = {crit:"#dce8f5",mod:"#e8f0fa",ok:"#f0f5fc"};
+const CAT_LBL = {crit:"Intervención crítica",mod:"Intervención moderada",ok:"Sin intervención"};
+
+const PLAN_AREAS = [
+  {icon:"🎓",title:"Tutoría y formación",resp:"Equipo de tutoría — tutores virtuales y Coach presencial",acciones:[
+    {p:4,t:"Redirigir sesiones Coach a CE críticos según ranking",d:"Mínimo 2 visitas presenciales por docente en 4 semanas. Criterio cambia de proximidad geográfica a criticidad del CE. Sin costo adicional — solo redistribución de agenda.",ces:["Segura (100% Bajo, score 4.1)","Amayito (100% Bajo, score 5.4)","Rep. Chile (57% Bajo)","Veracruz","Montiel"]},
+    {p:4,t:"Asegurar asistencia a tutoría virtual en franjas establecidas",d:"Las franjas no se modifican (mañana, mediodía, tarde, 06h00). El técnico de gestión verifica asistencia semanalmente y reporta inasistencia al coordinador para seguimiento directo con el director.",ces:["María Inocencia (18.75%)","Nuevo Edén (25%)","Montiel (35.4%)","Segura (37.5%)","Veracruz (37.5%)"]},
+    {p:4,t:"Protocolo de monitoreo LXP como criterio obligatorio en visita Coach",d:"En cada visita presencial, el tutor verifica que el docente monitorea avance real — no solo nominal. Se incorpora al instrumento de observación existente.",ces:["Los Mangos (0 clases reales Len)","Veracruz (40 vs ~3 reales)","El Chilamate"]},
+    {p:8,t:"Segunda tutoría virtual semanal de remediación en lectoescritura",d:"Usar capacidad ociosa disponible. Sesión con tutor especializado coordinada con el CE. Foco: docentes de ciclo 1 con estudiantes en rezago severo. Sin costo adicional.",ces:["Amayito (41%)","La Zunganera (25.4%)","Catarino (24%)","El Chilamate (17.5%)"]},
+    {p:8,t:"Crear aula de refuerzo dentro del CE para rezago severo",d:"El docente — coordinado con tutor especializado — separa estudiantes con rezago crítico para trabajo focalizado en plataforma. El Coach verifica en visita. Aplica donde la planta lo permite.",ces:["Amayito","Catarino","La Zunganera"]},
+  ]},
+  {icon:"📚",title:"Aprendizaje",resp:"Equipo de currículo, guiones y diseño de materiales",acciones:[
+    {p:4,t:"Plan de recuperación curricular por sección para CE con retraso severo",d:"Identificar secciones más retrasadas, priorizar contenidos mínimos para EP2 y activar clases de remediación en LXP. Usa contenidos existentes — sin diseño nuevo.",ces:["María Inocencia (3A -35/3B -22)","Catarino (-24 Len)","San Felipe (9B -23)","Azacualpa (4A sin Mate)","Los Mangos (2A 0 reales Len)"]},
+    {p:8,t:"Plan emergente de lectoescritura con guiones de remediación ciclo 1",d:"Usar guiones existentes. El tutor Coach verifica implementación en cada visita. Coordinar con el aula de refuerzo creada por tutoría.",ces:["Amayito","La Zunganera","Catarino","El Chilamate"]},
+    {p:8,t:"Alineación de guiones con tipos de preguntas de EP",d:"Revisión editorial de guiones de CE donde estudiantes reportaron 'contenido no visto en prueba'. Ajuste menor — no rediseño completo.",ces:["Las Barrosas (crítico pese a buena tutoría)","Arenal","Segura"]},
+  ]},
+  {icon:"🏫",title:"Gestión directiva",resp:"Técnicos de gestión escolar + coordinación con MINED",acciones:[
+    {p:4,t:"Protocolo diferenciado por perfil directivo",d:"Directores Promedio: contacto diario estructurado vía checklist (chatbot). Directores Excelente: autonomía con reporte semanal. Cambio de proceso — sin personal adicional.",ces:["Promedio: Amayito, Rep. Chile, Azacualpa, Segura, Los Mangos, Las Barrosas, Arenal"]},
+    {p:4,t:"Resolver acceso al chatbot para directora de Rep. de Chile",d:"No está registrada como directora oficial — bloquea su reporte. Acción administrativa inmediata interna del proyecto.",ces:["Rep. de Chile"]},
+    {p:8,t:"Completar evaluación de directores con clasificación Pendiente",d:"Sin datos del técnico no es posible tomar decisiones. Definir clasificación real y activar protocolo correspondiente.",ces:["Gilberto Vásquez","El Chilamate","Plan del Mango","Olocuilta","Veracruz","San Felipe"]},
+    {p:12,t:"Recomendación formal al MINED para cambio o refuerzo directivo",d:"Para directores Promedio que no mejoren en las primeras 8 semanas de protocolo diferenciado. Documentar evidencia desde semana 1.",ces:["Candidatos: Amayito, Rep. Chile, Los Mangos, Segura"]},
+    {p:12,t:"Solicitud formal al MINED para cubrir plazas docentes faltantes",d:"Para CE donde la planta incompleta obliga al director a cubrir grados — anulando su liderazgo pedagógico. Elevar con SLA de respuesta.",ces:["Amayito (director cubre 70 alumnos)","El Guaje (director cubre 5 grados)","Azacualpa","Segura"]},
+  ]},
+  {icon:"📡",title:"Conectividad",resp:"Equipo de conectividad — gestión con Departamental/MINED",acciones:[
+    {p:4,t:"Diagnóstico técnico en CE con fallas activas de internet",d:"Visita técnica para mapear causa raíz: ancho de banda, ubicación APs, interferencias. Produce reporte con evidencia para escalar a Departamental/MINED.",ces:["Montiel (días sin internet — prueba no realizada)","María Inocencia (2 pruebas canceladas)","El Guaje (prueba suspendida)","Veracruz (intermitente)"]},
+    {p:8,t:"Escalar reporte formal de conectividad a Departamental/MINED con SLA",d:"Usar diagnóstico técnico como respaldo. Incluir impacto cuantificado: pruebas canceladas, resultados perdidos, días sin conectividad.",ces:["Todos los CE con fallas documentadas en semana 1–4"]},
+  ]},
+  {icon:"🏗️",title:"Infraestructura",resp:"Equipo de infraestructura — gestión con Departamental/MINED",acciones:[
+    {p:8,t:"Documentar condiciones físicas con evidencia fotográfica y pedagógica",d:"Construir expediente por CE con descripción del impacto directo en el aprendizaje. Fortalece la gestión ante MINED.",ces:["Gilberto Vásquez (sin electricidad, sin muro, sin baños)","Azacualpa (sin agua, sin ventanas)","San Felipe (daños desde 2020)","Amayito (sin agua, acceso crítico)"]},
+    {p:12,t:"Elevar expediente formal a Departamental/MINED",d:"Con evidencia fotográfica, descripción de impacto pedagógico y solicitud de intervención con plazos.",ces:["Prioridad 1: Gilberto Vásquez, Azacualpa","Prioridad 2: San Felipe, Amayito"]},
+  ]},
+  {icon:"💻",title:"Equipos y dotación tecnológica",resp:"Equipo de dotación — acción interna del proyecto",acciones:[
+    {p:4,t:"Completar entrega de equipos pendientes a estudiantes y docentes",d:"Acción interna — no depende de MINED. Priorizar por porcentaje de afectación.",ces:["San Felipe (90 sin PC, 8 docentes)","Catarino (15% sin PC)","Rep. Costa Rica (23 equipos dañados)","Veracruz (65 sin PC, 2 docentes)"]},
+    {p:4,t:"Resolver carga académica incorrecta y acceso a LXP",d:"Credenciales, asignaciones incorrectas y carga faltante. Acción técnica interna — resoluble en días.",ces:["La Zunganera (carga incorrecta desde inicio)","Nuevo Edén (carga incorrecta desde inicio)","San Felipe (79 sin LXP)","Veracruz (cuentas de emergencia)"]},
+  ]},
+  {icon:"📊",title:"Evaluación",resp:"Equipo de evaluación + equipo de datos",acciones:[
+    {p:4,t:"Establecer línea de base por CE",d:"Fijar valores EP1 y CML por CE. Definir meta mínima de mejora esperada en EP2 según perfil de criticidad — no la misma meta para todos.",ces:["Todos los CE críticos y moderados"]},
+    {p:4,t:"Reporte semanal de tres métricas de proceso por CE crítico",d:"Equipo de datos genera automáticamente: (1) asistencia tutoría virtual, (2) sesiones Coach realizadas, (3) finalización real LXP vs nominal. Alerta si alguna cae bajo umbral mínimo.",ces:["11 CE de riesgo crítico"]},
+    {p:8,t:"Análisis Spearman entre delta LXP y delta EP (EP1 → EP2)",d:"Equipo de datos calcula delta de avance real LXP y delta EP2 vs EP1 por CE. Correlación Spearman entre ambos deltas en escalas distintas. Resultado: ¿el sistema LXP predice el aprendizaje externo? Cuatro escenarios: LXP↑EP↑ (modelo funciona) · LXP↑EP↓ (revisar calidad aula) · LXP↓EP↑ (analizar vías alternativas) · Ambas↓ (deterioro generalizado).",ces:["Todos los CE — análisis cruzado"]},
+    {p:8,t:"Reclasificación dinámica de criticidad",d:"CE crítico con mejora sostenida en 3 métricas puede recalificarse a moderado. CE moderado con deterioro en 2+ métricas escala a crítico. Revisión cada 4 semanas.",ces:["Revisión semana 4 y semana 8"]},
+    {p:12,t:"Aplicación de EP2 y evaluación de impacto del tratamiento",d:"Comparar EP2 vs EP1 por CE. Cruzar con análisis Spearman. En CE donde el tratamiento no produce efecto pese a condiciones resueltas: revisar hipótesis pedagógica del modelo.",ces:["Caso especial: Las Barrosas — máxima tutoría y Coach, sin mejora en EP1"]},
+  ]},
+];
+
+// ══════════════════════════════════════════════
+// RENDER RANKING
+// ══════════════════════════════════════════════
+function renderRanking(){
+  const criticos = CE.filter(c=>c.nivel==='critico').sort((a,b)=>a.sev-b.sev);
+  const mods = CE.filter(c=>c.nivel==='moderado').sort((a,b)=>a.sev-b.sev);
+
+  const makeRows = (arr,tipo,offset)=> arr.map((ce,i)=>{
+    const bClass = tipo==='critico'?'badge-crit':'badge-mod';
+    const bLabel = tipo==='critico'?'Riesgo crítico':'Riesgo moderado';
+    const fillW = tipo==='critico' ? Math.round(15+(i/(arr.length-1||1))*85) : Math.round(10+(i/(arr.length-1||1))*65);
+    const fillC = tipo==='critico' ? (fillW>70?'#0d2d52':fillW>40?'#2563ab':'#4a90d9') : (fillW>50?'#4a90d9':'#93bbee');
+    const cats = ['A1','A2','B1','B2','C1','C2'].map(k=>`<span class="cat-dot" style="background:${CAT_COL[ce.cats[k]]}" title="${CAT_INFO[k].label}: ${CAT_LBL[ce.cats[k]]}"></span>`).join('');
+    return `<tr class="data-row" onclick="openModal('${ce.cod}')">
+      <td><div style="display:flex;align-items:center;gap:8px">
+        <div class="rank-num" style="background:${tipo==='critico'?'#dce8f5':'#e8f0fa'};color:${tipo==='critico'?'#0d2d52':'#2563ab'}">${i+1}</div>
+      </div></td>
+      <td>
+        <div style="font-size:13px;font-weight:600;color:var(--ink)">${ce.nom}</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted)">${ce.cod}</div>
+      </td>
+      <td><span class="badge ${bClass}">${bLabel}</span></td>
+      <td style="font-weight:600;color:${ce.ep<42?'#0d2d52':'#2563ab'}">${ce.ep}</td>
+      <td style="color:${ce.teach<6?'#0d2d52':ce.teach>=7.5?'#1e5c33':'#2563ab'}">${ce.teach} <span style="font-size:10px;color:var(--muted)">${ce.teachNiv}</span></td>
+      <td><div style="display:flex;gap:3px;align-items:center">${cats}</div></td>
+      <td><div class="sev-bar"><div class="sev-fill" style="width:${fillW}%;background:${fillC}"></div></div><div style="font-size:10px;color:var(--muted);margin-top:3px">${fillW}%</div></td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('ranking-body').innerHTML =
+    `<tr><td colspan="7" style="background:var(--blue1);color:#f0f4f9;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px">Riesgo crítico — 11 CE (del menos al más crítico) · haz clic para ver diagnóstico</td></tr>`+
+    makeRows(criticos,'critico',0)+
+    `<tr><td colspan="7" style="background:var(--blue2);color:#f0f4f9;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px">Riesgo moderado — 10 CE · haz clic para ver diagnóstico</td></tr>`+
+    makeRows(mods,'moderado',11);
+}
+
+// ══════════════════════════════════════════════
+// MODAL
+// ══════════════════════════════════════════════
+function openModal(cod){
+  const ce = CE.find(c=>c.cod===cod); if(!ce) return;
+  document.getElementById('modal-title').textContent = ce.nom;
+  document.getElementById('modal-code').textContent = `Código ${ce.cod} · ${ce.nivel==='critico'?'Riesgo crítico':'Riesgo moderado'}`;
+
+  const dirColor = ce.director==='Excelente'?'#1e5c33':ce.director==='Promedio'?'#2563ab':'#5a7a9a';
+  const teachColor = ce.teach<6?'#0d2d52':ce.teach>=7.5?'#1e5c33':'#2563ab';
+  const lectoAlert = ce.lecto>=15?' ⚠ supera RTI':'';
+
+  const cats = ['A1','A2','B1','B2','C1','C2'].map(k=>`
+    <div class="cat-cell cat-${ce.cats[k]}">
+      <div class="cat-cell-label" style="color:${CAT_COL[ce.cats[k]]}">${k} — ${CAT_INFO[k].label}</div>
+      <div class="cat-cell-val" style="color:${CAT_COL[ce.cats[k]]}">${CAT_LBL[ce.cats[k]]}</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px">${CAT_INFO[k].plazo}</div>
+    </div>`).join('');
+
+  const tags = ce.tags.map(t=>{
+    const isAlert = t.includes('RTI')||t.includes('Bajo')||t.includes('sin leer')||t.includes('cancelad')||t.includes('0 clases')||t.includes('dañada')||t.includes('0 sesiones');
+    const isOk = t.includes('excelente')||t.includes('Excelente')||t.includes('91.')||t.includes('87.')||t.includes('ALTO')||t.includes('fortaleza');
+    return `<span class="modal-tag ${isAlert?'alert':isOk?'ok':'warn'}">${t}</span>`;
+  }).join('');
+
+  document.getElementById('modal-body').innerHTML = `
+    <div class="modal-metrics">
+      <div class="metric-card"><div class="metric-val">${ce.ep}</div><div class="metric-lbl">EP1 (Evaluación Progreso 1)</div></div>
+      <div class="metric-card"><div class="metric-val">${ce.cml}</div><div class="metric-lbl">CML Febrero</div></div>
+      <div class="metric-card"><div class="metric-val" style="color:${teachColor}">${ce.teach}</div><div class="metric-lbl">Score Teach · ${ce.teachNiv} · ${ce.teachBajo}% Bajo</div></div>
+      <div class="metric-card"><div class="metric-val" style="color:${dirColor}">${ce.director}</div><div class="metric-lbl">Gestión directiva</div></div>
+      <div class="metric-card"><div class="metric-val" style="color:${ce.lecto>=15?'#0d2d52':ce.lecto>=9?'#2563ab':'#1e5c33'}">${ce.lecto}%${lectoAlert}</div><div class="metric-lbl">Estudiantes sin leer</div></div>
+      <div class="metric-card"><div class="metric-val" style="color:${!ce.tutoria||ce.tutoria<50?'#0d2d52':ce.tutoria<80?'#2563ab':'#1e5c33'}">${ce.tutoria!=null?ce.tutoria+'%':'S/D'}</div><div class="metric-lbl">Asistencia tutoría virtual</div></div>
+    </div>
+    <div class="modal-section"><div class="modal-section-title">Factores determinantes</div><div class="modal-tags">${tags}</div></div>
+    <div class="modal-section"><div class="modal-section-title">Categorías de intervención</div><div class="cats-grid">${cats}</div></div>
+    <div class="modal-section"><div class="modal-section-title">Análisis y conclusión</div><p style="font-size:13px;color:var(--ink2);line-height:1.7">${ce.notas}</p></div>`;
+
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal(e){ if(e.target===document.getElementById('modal')) closeModalBtn(); }
+function closeModalBtn(){ document.getElementById('modal').classList.remove('open'); }
+
+// ══════════════════════════════════════════════
+// RENDER PLAN
+// ══════════════════════════════════════════════
+function renderPlan(){
+  document.getElementById('plan-areas').innerHTML = PLAN_AREAS.map((area,ai)=>{
+    const counts = [4,8,12].map(p=>{
+      const n = area.acciones.filter(a=>a.p===p).length;
+      return n?`<span class="plazo plazo-${p}">${n} · ${p} sem</span>`:'';
+    }).join('');
+    const acciones = area.acciones.map(a=>`
+      <div class="plan-action">
+        <div class="plan-action-header">
+          <span class="plazo plazo-${a.p}">${a.p === 4?'4 sem — corto':a.p===8?'8 sem — mediano':'12 sem — largo'}</span>
+          <span class="plan-action-title">${a.t}</span>
+        </div>
+        <div class="plan-action-desc">${a.d}</div>
+        <div class="plan-ces">${a.ces.map(c=>`<span class="plan-ce">${c}</span>`).join('')}</div>
+      </div>`).join('');
+    return `<div class="plan-area">
+      <div class="plan-area-header" onclick="toggleArea(${ai})">
+        <div class="area-icon">${area.icon}</div>
+        <div style="flex:1"><div class="plan-area-title">${area.title}</div><div class="plan-area-resp">${area.resp}</div></div>
+        <div class="plazo-pills">${counts}</div>
+        <div class="toggle-arrow" id="arr${ai}">▼</div>
+      </div>
+      <div class="plan-area-body" id="body${ai}"><div class="plan-actions">${acciones}</div></div>
+    </div>`;
+  }).join('');
+}
+
+function toggleArea(i){
+  const b=document.getElementById('body'+i), a=document.getElementById('arr'+i);
+  const o=b.classList.toggle('open'); a.classList.toggle('open',o);
+}
+
+// ══════════════════════════════════════════════
+// TABS
+// ══════════════════════════════════════════════
+function showTab(name,btn){
+  document.querySelectorAll('.tab-content').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// INIT
+renderRanking();
+renderPlan();
+</script>
+</body>
+</html>
